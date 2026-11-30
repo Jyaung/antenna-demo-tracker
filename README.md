@@ -1,14 +1,14 @@
 # Antenna Demo Tracker
 
-Single-file AvL-OS Tool, version 1.6, with antenna inventory, show antennas, demo records, equipment checklists, up to ten cases, and a calendar showing demo dates and expected returns.
+Single-file AvL-OS Tool, version 1.7, with antenna inventory, show antennas, demo records, equipment checklists, up to ten cases, and a calendar showing demo dates and expected returns.
 
 ## Open or install
 
-Download antenna-demo-tracker-v1.6-booking.html from this repository. The HTML requires AvL-OS to load and save records; GitHub is a source/download location, not the live data application.
+Download antenna-demo-tracker-v1.7-show-date.html from this repository. The HTML requires AvL-OS to load and save records; GitHub is a source/download location, not the live data application.
 
 1. Create or open the Antenna Demo Tracker Tool in AvL-OS.
 2. Register the case-sensitive Data Table name antenna_demos in the Tool settings. Keep the existing table when updating this Tool.
-3. Upload antenna-demo-tracker-v1.6-booking.html as the Tool HTML.
+3. Upload antenna-demo-tracker-v1.7-show-date.html as the Tool HTML.
 4. Review the draft and release it through Versions. Existing Tool uploads do not become live until released.
 5. Open the Tool and select Calendar to view saved demo dates and expected returns. Select an entry to open its demo record.
 
@@ -39,3 +39,7 @@ Choose Request / book antenna in the sidebar. Enter Demo or Show, an event name,
 The booking action reloads saved records, claims the antenna edit lock, checks the complete date range, saves the reservation, and releases the lock. Retries reuse the booking ID to avoid duplicate records. Both range endpoints count as booked days. Existing manual edits, older Tool versions, or clients that do not use this booking flow can still create conflicting reservations; review the chart after scheduling changes. This is not a server-enforced unique booking constraint. No Outlook event is created.
 
 Focused tests passed for Demo/Show booking data, inclusive and enclosing overlaps, reversed dates, next-day availability, lock release, duplicate retries, and rendering the request form. Live multi-user operation in AvL-OS remains to be verified. Upload v1.6 as a Tool draft, review it with your data, then release through Versions. Keep the existing antenna_demos table.
+
+## Show antenna date
+
+Version 1.7 adds an optional Show date calendar picker in Overview for show antenna records. The Show antennas list displays the saved show date. The date is stored with the antenna in the existing antenna_demos table. This informational date does not reserve equipment; use Request / book antenna for a date range with conflict checks. Upload v1.7 as a draft and release it through Versions.
