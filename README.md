@@ -1,14 +1,14 @@
 # Antenna Demo Tracker
 
-Single-file AvL-OS Tool, version 1.7, with antenna inventory, show antennas, demo records, equipment checklists, up to ten cases, and a calendar showing demo dates and expected returns.
+Single-file AvL-OS Tool, version 1.8, with antenna inventory, show antennas, demo records, equipment checklists, up to ten cases, and a calendar showing demo dates and expected returns.
 
 ## Open or install
 
-Download antenna-demo-tracker-v1.7-show-date.html from this repository. The HTML requires AvL-OS to load and save records; GitHub is a source/download location, not the live data application.
+Download antenna-demo-tracker-v1.8-tested.html from this repository. The HTML requires AvL-OS to load and save records; GitHub is a source/download location, not the live data application.
 
 1. Create or open the Antenna Demo Tracker Tool in AvL-OS.
 2. Register the case-sensitive Data Table name antenna_demos in the Tool settings. Keep the existing table when updating this Tool.
-3. Upload antenna-demo-tracker-v1.7-show-date.html as the Tool HTML.
+3. Upload antenna-demo-tracker-v1.8-tested.html as the Tool HTML.
 4. Review the draft and release it through Versions. Existing Tool uploads do not become live until released.
 5. Open the Tool and select Calendar to view saved demo dates and expected returns. Select an entry to open its demo record.
 
@@ -16,7 +16,7 @@ AvL-OS injects AVL_DATA_BASE and AVL_API_TOKEN. Do not embed, save, or share tok
 
 ## Outlook status
 
-Two-way Outlook synchronization is not connected. The inherited Outlook sync controls call an unsupported endpoint and do not synchronize events. Open draft in Outlook prepares an event manually. The Calendar page displays saved tracker dates, not Outlook events.
+Two-way Outlook synchronization is not connected. Version 1.8 removes unsupported sync requests and misleading automatic-sync messages. Open draft in Outlook prepares an event manually. The Calendar page displays saved tracker dates, not Outlook events.
 
 ## Validation
 
@@ -43,3 +43,13 @@ Focused tests passed for Demo/Show booking data, inclusive and enclosing overlap
 ## Show antenna date
 
 Version 1.7 adds an optional Show date calendar picker in Overview for show antenna records. The Show antennas list displays the saved show date. The date is stored with the antenna in the existing antenna_demos table. This informational date does not reserve equipment; use Request / book antenna for a date range with conflict checks. Upload v1.7 as a draft and release it through Versions.
+
+## Version 1.8 verification — November 30, 2026
+
+Fixed date inputs displaying a new value without updating booking/availability calculations. Removed unsupported Outlook sync requests and incorrect saved-locally/sync-enabled messages. Hardened calendar sorting when a legacy record has no job name.
+
+Browser-tested against an isolated in-memory AvL-OS API simulation: startup; Show booking; overlap and overdue warnings; saved date range; save/reload; calendar events; Gantt and Available only filtering; return-day boundaries; show date edit and listing; controller/color; BUC/LNB bands and manufacturers; multiple system bands; ten-case limit; case dimensions/weight; new antenna creation; cable kit; and JSON export. Saved exported values were checked, and no browser console errors were captured.
+
+API simulation tests passed: 101-record pagination; creates and updates; stale-revision rejection; photo upload/list and unsupported file validation; authorization headers; token exclusion; missing platform credentials; 401/403/404/409/422/429 responses and cooldown; lock release failure reporting. Booking unit checks also passed for duplicate retries, full-range overlaps, missing/reversed dates, and inspection holds.
+
+Limitations: these tests did not write to the live AvL-OS table. Live permissions, actual photo storage, draft/release behavior, and simultaneous real-user booking remain unverified. Older clients/manual edits can bypass booking conflict checks. Outlook synchronization remains unconnected. Use v1.8 as the next draft, review against live data, then release.
