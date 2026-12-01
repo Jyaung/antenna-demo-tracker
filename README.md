@@ -53,3 +53,16 @@ Browser-tested against an isolated in-memory AvL-OS API simulation: startup; Sho
 API simulation tests passed: 101-record pagination; creates and updates; stale-revision rejection; photo upload/list and unsupported file validation; authorization headers; token exclusion; missing platform credentials; 401/403/404/409/422/429 responses and cooldown; lock release failure reporting. Booking unit checks also passed for duplicate retries, full-range overlaps, missing/reversed dates, and inspection holds.
 
 Limitations: these tests did not write to the live AvL-OS table. Live permissions, actual photo storage, draft/release behavior, and simultaneous real-user booking remain unverified. Older clients/manual edits can bypass booking conflict checks. Outlook synchronization remains unconnected. Use v1.8 as the next draft, review against live data, then release.
+
+
+## Operations draft for joint review
+
+[antenna-demo-tracker-v1.9-operations-draft.html](antenna-demo-tracker-v1.9-operations-draft.html) is an additive review candidate combining the meeting operations work with the v1.8 date-input fix, informational show date, and booking safety rules. The v1.4–v1.8 files and the v1.8 installation recommendation above remain available.
+
+The candidate adds an opening operations dashboard, asset ID lookup and editable snapshots, software capabilities and terminal limitations, availability filters by size/band/date, a monthly multi-asset timeline, request review and reservation holds, return/bailment end dates, fleet states, FSR coordination, international CARNET dispatch checks, and process/Teams/SharePoint guidance. Workbook import is local-preview-only and starts only after a user selects a workbook. No private inventory, real show requests, videos, or credentials are embedded.
+
+Open on localhost with `?demo=1` for an isolated sample walkthrough. Sample saves remain in that browser tab; injected live AvL-OS credentials take precedence. Existing `antenna_demos` records are retained. Multi-asset holds use inventory-row claims for serialized conflict checks; other clients and manual edits can still bypass these checks.
+
+This is a draft for Joe and Chris to review, not an AvL-OS release. Live persistence, actual photo storage, concurrent real-user booking, and upload/release behavior still need a live review before deployment. Outlook is not synchronized.
+
+Run the focused checks with `node --test tests/*.cjs`. Source helpers in `scripts/` are embedded with `node scripts/embed-asset-views.cjs` and `node scripts/embed-inventory-import.cjs`. The candidate is still delivered as one HTML file.
